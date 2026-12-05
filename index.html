@@ -1,112 +1,24 @@
 <!DOCTYPE html>
-<html lang="sv">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOYAL CUSTOMERS - Kundklubben som ökar antalet köp</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOYAL CUSTOMERS - Loyalty Card for Every Business</title>
+<link rel="stylesheet" href="style.css"></head>
 <body>
-<header>
-  <div class="logo">LOYAL CUSTOMERS</div>
-  <nav><a href="#funkar">Så funkar det</a><a href="#kalkylator">Kalkylator</a><a href="#priser">Priser</a><a href="#kontakt">Kontakt</a></nav>
-  <button onclick="document.getElementById('kontakt').scrollIntoView({behavior:'smooth'})">Boka kostnadsfri genomgång</button>
-  <select id="lang" onchange="setLang(this.value)">
-    <option value="sv">Svenska</option><option value="ar">العربية</option><option value="en">English</option>
-    <option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option>
-    <option value="de">Deutsch</option><option value="da">Dansk</option><option value="no">Norsk</option>
-    <option value="fi">Suomi</option><option value="nl">Nederlands</option><option value="pl">Polski</option>
-    <option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option>
-  </select>
-</header>
-
-<section class="hero">
-  <p>För butiker, restauranger, skönhet och kedjor</p>
-  <h1 id="heroTitle">Kundklubben som ökar antalet köp från kunder du redan har</h1>
-  <p>LOYAL CUSTOMERS samlar mobilnummer vid kassan, skickar SMS och digitala kuponger, och får fler kunder att komma tillbaka.</p>
-  <ul><li>✅ Fler återbesök utan extra jobb</li><li>✅ Högre snittköp per kund</li><li>✅ Siffror på hur mycket du tjänar</li></ul>
-  <button class="cta">Prova gratis i 14 dagar</button>
-  <small>Ingen bindning. Leverans inom 3-7 dagar.</small>
-</section>
-
-<section id="funkar">
-  <h2>Så funkar LOYAL CUSTOMERS - steg för steg</h2>
-  <div class="grid">
-    <div><h3>1. Terminal vid kassan</h3><p>Kunden skriver in mobilnummer + email. Du bygger din kundbas automatiskt.</p></div>
-    <div><h3>2. Stämpelkort i mobilen</h3><p>10 stämplar. Add to Apple Wallet / Apple Pay / Google Wallet. Ingen app behövs.</p></div>
-    <div><h3>3. Du ser effekten i siffror</h3><p>Dashboard: besök, datum, tid, stämplar, kuponger, försäljning.</p></div>
-    <div><h3>4. Påminnelser</h3><p>Skicka påminnelse efter 1 / 2 / 3 / 4 veckor: We miss you!</p></div>
-  </div>
-</section>
-
-<section id="demo" class="demo">
-  <h2>Live Demo - LOYAL CUSTOMERS Card</h2>
-  <div class="demo-wrap">
-    <div>
-      <label>Business Name <input id="bizName" value="Your Shop"></label>
-      <label>Business Type
-        <select id="bizType"><option>Butik</option><option>Restaurang</option><option>Frisör / Barber</option><option>Café</option><option>Nagelsalong</option><option>Kedjor</option></select>
-      </label>
-      <label>Discount 0-100% : <span id="discLabel">20%</span><input type="range" id="discount" min="0" max="100" value="20"></label>
-      <label>Stamps needed <input type="number" id="stampsNeeded" value="10" min="5" max="15"></label>
-      <label>Reminder after
-        <select id="reminder"><option>1 vecka</option><option selected>2 veckor</option><option>3 veckor</option><option>4 veckor</option></select>
-      </label>
-    </div>
-    <div class="card">
-      <h2>LOYAL CUSTOMERS</h2><p>LOYALTY CARD</
-      p> <div id="cardBusinessName" style="font-weight:700; margin-top:4px;">Your Shop</div>
-      <input id="custName" placeholder="Name / الاسم">
-      <input id="custPhone" placeholder="Phone Number / رقم التليفون">
-      <input id="custEmail" placeholder="Email / الإيميل" type="email">
-      <div class="qr">⬛⬜⬛⬜⬛<br>⬜⬛⬜⬛⬜<br>⬛⬜⬛⬜⬛<br><small>SCAN TO ADD STAMP</small></div>
-      <p>Stamps: <span id="stampCount">0</span> / <span id="stampTotal">10</span></p>
-      <div id="stamps"></div>
-      <p id="stickers">⭐ First Visit</p>
-      <button onclick="addStamp()">+1 STAMP - Scan QR</button>
-      <button class="black"> Add to Apple Wallet / Apple Pay</button>
-      <button class="white">Add to Google Wallet</button>
-      <p id="rewardMsg"></p>
-      <p class="saved">● Auto-Save Database - Saved ✓</p>
-    </div>
-  </div>
-</section>
-
-<section id="kalkylator">
-  <h2>Räkna hem din affär med en kundklubb</h2>
-  <label>Hur många kunder? <span id="custLabel">500</span><input type="range" id="customers" min="100" max="5000" step="100" value="500"></label>
-  <label>Snittköp kr/köp <input type="number" id="avg" value="400"></label>
-  <label>Din marginal % <input type="number" id="margin" value="35"></label>
-  <div class="results">
-    <div>KAMPANJKOSTNAD<br><b id="cost">345 kr</b></div>
-    <div>FÖRVÄNTADE KÖP<br><b id="buys">100 st</b></div>
-    <div>FÖRVÄNTAD OMSÄTTNING<br><b id="turn">32 000 kr</b></div>
-    <div>VINST EFTER KOSTNAD<br><b id="profit">10 855 kr</b></div>
-  </div>
-  <p>20% köper inom 7-14 dagar. 1 av 4 handlar igen inom 14 dagar.</p>
-</section>
-
-<section id="priser">
-  <h2>Pris - efter 14 dagar gratis</h2>
-  <div class="grid">
-    <div><h3>Basic</h3><p>19€ / mån</p><p>1 butik, obegränsat kort</p><button>Välj Basic</button></div>
-    <div class="popular"><h3>Pro - Populärast</h3><p>29€ / mån</p><p>+ Email, statistik, påminnelser</p><button>Välj Pro</button></div>
-    <div><h3>Kedjor</h3><p>49€ / mån</p><p>3+ butiker</p><button>Välj Kedjor</button></div>
-  </div>
-  <p>Betala med: Visa / Mastercard via Stripe, Klarna, Swish. Efter 14 dagar pausas stämplar tills betalning - korten raderas inte.</p>
-</section>
-
-<section id="kontakt">
-  <h2>Låt oss räkna på din butik</h2>
-  <form onsubmit="alert('Tack! Vi kontaktar dig inom 1 arbetsdag.'); return false;">
-    <input placeholder="Namn" required><input placeholder="E-post" type="email" required>
-    <input placeholder="Telefon"><input placeholder="Företagsnamn">
-    <label><input type="checkbox" required> Ja, ni får kontakta mig enligt integritetspolicyn.</label>
-    <button type="submit">Kontakta mig</button>
-  </form>
-</section>
-
-<footer>LOYAL CUSTOMERS © 2026 · hej@loyalcustomers.app · Integritetspolicy</footer>
-<script src="script.js"></script>
-</body>
-</html>
+<header><div class="wrap"><div class="logo">LOYAL <span>CUSTOMERS</span></div><nav><select id="lang"><option value="sv">Svenska</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="da">Dansk</option><option value="no">Norsk</option><option value="fi">Suomi</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option></select><a href="#demo">Live Demo</a><a href="#calc">Calculator</a><a href="#dash">Dashboard</a><a href="#pricing">Pricing</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1 data-i18n="hero">The customer club that increases purchases, visits and loyalty.</h1><p data-i18n="sub">For barber, restaurant, cafeteria, nail shop, cafe, salon - any business. Customer pays nothing. Merchant pays.</p><a class="btn" href="#demo">Try Live Demo</a></section>
+<section id="demo" class="card-grid"><div class="panel"><h2>Live Demo - LOYAL CUSTOMERS Card</h2>
+<label>Business Name <input id="bizName" value="Your Shop"></label>
+<label>Business Type <select id="bizType"><option>Barber</option><option>Restaurant</option><option>Cafe</option><option>Cafeteria</option><option>Nail Shop</option><option>Salon</option></select></label>
+<label>Discount % <input type="range" id="discount" min="0" max="100" value="20"><span id="discountVal">20%</span></label>
+<label>Stamps needed <input type="range" id="stampsNeed" min="5" max="15" value="10"><span id="stampsVal">10</span></label>
+<label>Customer Name <input id="custName" placeholder="Customer name"></label>
+<label>Phone <input id="custPhone" placeholder="+46 ..."></label>
+<label>Email <input id="custEmail" placeholder="name@email.com"></label>
+<button id="addStamp">+ Add Stamp</button> <button id="reset">Reset</button>
+</div>
+<div class="loyal-card"><h2>LOYAL CUSTOMERS</h2><p>LOYALTY CARD</p><div id="cardBusinessName">Your Shop</div><div id="cardType">Barber</div><div class="stamps" id="stamps"></div><p><span id="stampCount">0 / 10</span> • <span id="cardDiscount">20% OFF</span></p><p id="cardCust">Guest Customer</p><div class="qr">QR • Scan to add visit</div><p>Add to Apple Wallet • Google Wallet</p><div>⭐ First Visit • ⭐ 5 Visits • ⭐ Loyal Customer</div></div></section>
+<section id="calc" class="panel"><h2>Calculator - How much more will you earn?</h2><label>Customers per month <input type="number" id="calcCust" value="200"></label><label>Average purchase € <input type="number" id="calcAvg" value="25"></label><label>Extra visits % <input type="number" id="calcExtra" value="30"></label><p id="calcResult">Extra revenue: €1,500 / month</p></section>
+<section id="dash" class="panel"><h2>Merchant Dashboard</h2><p>Subscribers: <b id="dashSubs">0</b> • Visits: <b id="dashVisits">0</b></p><label>Reminder after <select id="reminder"><option>1 week</option><option selected>2 weeks</option><option>3 weeks</option><option>4 weeks</option></select> - Message: "We miss you!"</label><table><thead><tr><th>Customer</th><th>Phone</th><th>Visits</th><th>Last visit</th></tr></thead><tbody id="dashTable"></tbody></table><p>Database saves automatically. Merchant can change discount & stamp count alone.</p></section>
+<section id="pricing" class="panel"><h2>Pricing - 14 days free trial</h2><div class="prices"><div><h3>Basic 19€/month</h3></div><div><h3>Professional 29€/month</h3></div><div><h3>Chain 49€/month</h3></div></div><p>Annual = 2 months free. Pay by Card Visa/Mastercard, Stripe, Klarna, Swish. Customer pays nothing.</p></section>
+</main><footer>© LOYAL CUSTOMERS - All rights reserved</footer>
+<script src="script.js"></script></body></html>
