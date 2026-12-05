@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOYAL CUSTOMERS - Kundklubben som ökar antalet köp</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">LOYAL CUSTOMERS</div>
+  <nav><a href="#funkar">Så funkar det</a><a href="#kalkylator">Kalkylator</a><a href="#priser">Priser</a><a href="#kontakt">Kontakt</a></nav>
+  <button onclick="document.getElementById('kontakt').scrollIntoView({behavior:'smooth'})">Boka kostnadsfri genomgång</button>
+  <select id="lang" onchange="setLang(this.value)">
+    <option value="sv">Svenska</option><option value="ar">العربية</option><option value="en">English</option>
+    <option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option>
+    <option value="de">Deutsch</option><option value="da">Dansk</option><option value="no">Norsk</option>
+    <option value="fi">Suomi</option><option value="nl">Nederlands</option><option value="pl">Polski</option>
+    <option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option>
+  </select>
+</header>
+
+<section class="hero">
+  <p>För butiker, restauranger, skönhet och kedjor</p>
+  <h1 id="heroTitle">Kundklubben som ökar antalet köp från kunder du redan har</h1>
+  <p>LOYAL CUSTOMERS samlar mobilnummer vid kassan, skickar SMS och digitala kuponger, och får fler kunder att komma tillbaka.</p>
+  <ul><li>✅ Fler återbesök utan extra jobb</li><li>✅ Högre snittköp per kund</li><li>✅ Siffror på hur mycket du tjänar</li></ul>
+  <button class="cta">Prova gratis i 14 dagar</button>
+  <small>Ingen bindning. Leverans inom 3-7 dagar.</small>
+</section>
+
+<section id="funkar">
+  <h2>Så funkar LOYAL CUSTOMERS - steg för steg</h2>
+  <div class="grid">
+    <div><h3>1. Terminal vid kassan</h3><p>Kunden skriver in mobilnummer + email. Du bygger din kundbas automatiskt.</p></div>
+    <div><h3>2. Stämpelkort i mobilen</h3><p>10 stämplar. Add to Apple Wallet / Apple Pay / Google Wallet. Ingen app behövs.</p></div>
+    <div><h3>3. Du ser effekten i siffror</h3><p>Dashboard: besök, datum, tid, stämplar, kuponger, försäljning.</p></div>
+    <div><h3>4. Påminnelser</h3><p>Skicka påminnelse efter 1 / 2 / 3 / 4 veckor: We miss you!</p></div>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <h2>Live Demo - LOYAL CUSTOMERS Card</h2>
+  <div class="demo-wrap">
+    <div>
+      <label>Business Name <input id="bizName" value="Your Shop"></label>
+      <label>Business Type
+        <select id="bizType"><option>Butik</option><option>Restaurang</option><option>Frisör / Barber</option><option>Café</option><option>Nagelsalong</option><option>Kedjor</option></select>
+      </label>
+      <label>Discount 0-100% : <span id="discLabel">20%</span><input type="range" id="discount" min="0" max="100" value="20"></label>
+      <label>Stamps needed <input type="number" id="stampsNeeded" value="10" min="5" max="15"></label>
+      <label>Reminder after
+        <select id="reminder"><option>1 vecka</option><option selected>2 veckor</option><option>3 veckor</option><option>4 veckor</option></select>
+      </label>
+    </div>
+    <div class="card">
+      <h2>LOYAL CUSTOMERS</h2><p>LOYALTY CARD</
+      p> <div id="cardBusinessName" style="font-weight:700; margin-top:4px;">Your Shop</div>
+      <input id="custName" placeholder="Name / الاسم">
+      <input id="custPhone" placeholder="Phone Number / رقم التليفون">
+      <input id="custEmail" placeholder="Email / الإيميل" type="email">
+      <div class="qr">⬛⬜⬛⬜⬛<br>⬜⬛⬜⬛⬜<br>⬛⬜⬛⬜⬛<br><small>SCAN TO ADD STAMP</small></div>
+      <p>Stamps: <span id="stampCount">0</span> / <span id="stampTotal">10</span></p>
+      <div id="stamps"></div>
+      <p id="stickers">⭐ First Visit</p>
+      <button onclick="addStamp()">+1 STAMP - Scan QR</button>
+      <button class="black"> Add to Apple Wallet / Apple Pay</button>
+      <button class="white">Add to Google Wallet</button>
+      <p id="rewardMsg"></p>
+      <p class="saved">● Auto-Save Database - Saved ✓</p>
+    </div>
+  </div>
+</section>
+
+<section id="kalkylator">
+  <h2>Räkna hem din affär med en kundklubb</h2>
+  <label>Hur många kunder? <span id="custLabel">500</span><input type="range" id="customers" min="100" max="5000" step="100" value="500"></label>
+  <label>Snittköp kr/köp <input type="number" id="avg" value="400"></label>
+  <label>Din marginal % <input type="number" id="margin" value="35"></label>
+  <div class="results">
+    <div>KAMPANJKOSTNAD<br><b id="cost">345 kr</b></div>
+    <div>FÖRVÄNTADE KÖP<br><b id="buys">100 st</b></div>
+    <div>FÖRVÄNTAD OMSÄTTNING<br><b id="turn">32 000 kr</b></div>
+    <div>VINST EFTER KOSTNAD<br><b id="profit">10 855 kr</b></div>
+  </div>
+  <p>20% köper inom 7-14 dagar. 1 av 4 handlar igen inom 14 dagar.</p>
+</section>
+
+<section id="priser">
+  <h2>Pris - efter 14 dagar gratis</h2>
+  <div class="grid">
+    <div><h3>Basic</h3><p>19€ / mån</p><p>1 butik, obegränsat kort</p><button>Välj Basic</button></div>
+    <div class="popular"><h3>Pro - Populärast</h3><p>29€ / mån</p><p>+ Email, statistik, påminnelser</p><button>Välj Pro</button></div>
+    <div><h3>Kedjor</h3><p>49€ / mån</p><p>3+ butiker</p><button>Välj Kedjor</button></div>
+  </div>
+  <p>Betala med: Visa / Mastercard via Stripe, Klarna, Swish. Efter 14 dagar pausas stämplar tills betalning - korten raderas inte.</p>
+</section>
+
+<section id="kontakt">
+  <h2>Låt oss räkna på din butik</h2>
+  <form onsubmit="alert('Tack! Vi kontaktar dig inom 1 arbetsdag.'); return false;">
+    <input placeholder="Namn" required><input placeholder="E-post" type="email" required>
+    <input placeholder="Telefon"><input placeholder="Företagsnamn">
+    <label><input type="checkbox" required> Ja, ni får kontakta mig enligt integritetspolicyn.</label>
+    <button type="submit">Kontakta mig</button>
+  </form>
+</section>
+
+<footer>LOYAL CUSTOMERS © 2026 · hej@loyalcustomers.app · Integritetspolicy</footer>
+<script src="script.js"></script>
+</body>
+</html>
