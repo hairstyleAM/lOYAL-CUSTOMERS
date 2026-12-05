@@ -1,5 +1,3 @@
-LOYAL CUSTOMERS Full Version
-1. Open folder in VS Code
-2. Open index.html with Chrome / Live Server
-3. Edit Business Name, Discount, Stamps in Demo
-4. Upload to GitHub Pages
+LOYAL CUSTOMERS - Professional Hemsida Full Version
+Same design as Hemsidan screenshot: dark green hero, white loyalty card, yellow stamps.
+Features: Live Demo, Calculator, Merchant Dashboard, 15 languages, Pricing 19/29/49.

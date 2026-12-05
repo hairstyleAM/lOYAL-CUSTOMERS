@@ -3,22 +3,45 @@
 <title>LOYAL CUSTOMERS - Loyalty Card for Every Business</title>
 <link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="wrap"><div class="logo">LOYAL <span>CUSTOMERS</span></div><nav><select id="lang"><option value="sv">Svenska</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="da">Dansk</option><option value="no">Norsk</option><option value="fi">Suomi</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option></select><a href="#demo">Live Demo</a><a href="#calc">Calculator</a><a href="#dash">Dashboard</a><a href="#pricing">Pricing</a></nav></div></header>
+<header class="top"><div class="wrap top-in"><div class="brand">LOYAL <b>CUSTOMERS</b></div><div class="top-right"><span class="pill">For butiker, restauranger, skönhet och kedjor</span><select id="lang"><option value="sv">Svenska</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="da">Dansk</option><option value="no">Norsk</option><option value="fi">Suomi</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option></select></div></div></header>
 <main class="wrap">
-<section class="hero"><h1 data-i18n="hero">The customer club that increases purchases, visits and loyalty.</h1><p data-i18n="sub">For barber, restaurant, cafeteria, nail shop, cafe, salon - any business. Customer pays nothing. Merchant pays.</p><a class="btn" href="#demo">Try Live Demo</a></section>
-<section id="demo" class="card-grid"><div class="panel"><h2>Live Demo - LOYAL CUSTOMERS Card</h2>
-<label>Business Name <input id="bizName" value="Your Shop"></label>
+<section class="hero">
+<div class="hero-left">
+<h1 data-i18n="hero">Kundklubben<br>som ökar antalet<br>köp från kunder<br>du redan har</h1>
+<p class="hero-sub" data-i18n="sub">LOYAL CUSTOMERS är en färdig kundklubb. Vi samlar in mobilnummer vid kassan, skickar SMS och digitala kuponger, och ser till att fler kunder kommer tillbaka — medan du tjänar pengar.</p>
+<ul class="checks"><li>✓ Fler återbesök utan extra jobb</li><li>✓ Högre snittköp per kund</li><li>✓ Siffror på hur mycket du tjänar</li></ul>
+<div class="cta-row"><a class="btn-yellow" href="#demo">Boka kostnadsfri genomgång →</a><a class="btn-ghost" href="#calc">Räkna hem min affär</a></div>
+<p class="micro">✓ Ingen bindning • Leverans inom 3-7 dagar</p>
+</div>
+<div class="hero-card">
+<div class="card-top"><span>LOYAL CUSTOMERS</span><span class="card-tag">LOYALTY CARD</span></div>
+<p class="member">MEMBER</p>
+<p class="shop"><span id="cardBusinessName">Din Butik - Demo</span></p>
+<p class="phone">+46 70 000 00 00</p>
+<div class="stamps" id="stamps"></div>
+<div class="progress"><span id="cardProgress">7 / 10 • 20% rabatt vid fullt kort</span></div>
+<div class="wallet-row"><span> Wallet</span><span>G Pay / Wallet</span></div>
+</div>
+</section>
+
+<section class="steps"><h2>Så funkar LOYAL CUSTOMERS - steg för steg</h2><div class="steps-grid"><div><b>1. Kunden går med</b><p>Scannar QR vid kassan. Namn + telefon + e-post.</p></div><div><b>2. Får stämplar</b><p>Varje besök = 1 stämpel. Tappat kort? Finns digitalt.</p></div><div><b>3. Får belöning</b><p>Fullt kort = rabatt eller FREE. Du bestämmer %.</p></div><div><b>4. Kommer tillbaka</b><p>Automatisk påminnelse efter 1-4 veckor: "We miss you!"</p></div></div></section>
+
+<section id="demo" class="demo"><div class="demo-left"><h2>Live Demo - LOYAL CUSTOMERS Card</h2><p class="muted">Testa som en riktig handlare. Ändra namn, typ, rabatt och stämplar - kortet uppdateras direkt.</p>
+<label>Business Name <input id="bizName" value="Din Butik - Demo"></label>
 <label>Business Type <select id="bizType"><option>Barber</option><option>Restaurant</option><option>Cafe</option><option>Cafeteria</option><option>Nail Shop</option><option>Salon</option></select></label>
-<label>Discount % <input type="range" id="discount" min="0" max="100" value="20"><span id="discountVal">20%</span></label>
+<label>Discount <input type="range" id="discount" min="0" max="100" value="20"><span id="discountVal">20%</span></label>
 <label>Stamps needed <input type="range" id="stampsNeed" min="5" max="15" value="10"><span id="stampsVal">10</span></label>
 <label>Customer Name <input id="custName" placeholder="Customer name"></label>
 <label>Phone <input id="custPhone" placeholder="+46 ..."></label>
 <label>Email <input id="custEmail" placeholder="name@email.com"></label>
-<button id="addStamp">+ Add Stamp</button> <button id="reset">Reset</button>
-</div>
-<div class="loyal-card"><h2>LOYAL CUSTOMERS</h2><p>LOYALTY CARD</p><div id="cardBusinessName">Your Shop</div><div id="cardType">Barber</div><div class="stamps" id="stamps"></div><p><span id="stampCount">0 / 10</span> • <span id="cardDiscount">20% OFF</span></p><p id="cardCust">Guest Customer</p><div class="qr">QR • Scan to add visit</div><p>Add to Apple Wallet • Google Wallet</p><div>⭐ First Visit • ⭐ 5 Visits • ⭐ Loyal Customer</div></div></section>
-<section id="calc" class="panel"><h2>Calculator - How much more will you earn?</h2><label>Customers per month <input type="number" id="calcCust" value="200"></label><label>Average purchase € <input type="number" id="calcAvg" value="25"></label><label>Extra visits % <input type="number" id="calcExtra" value="30"></label><p id="calcResult">Extra revenue: €1,500 / month</p></section>
-<section id="dash" class="panel"><h2>Merchant Dashboard</h2><p>Subscribers: <b id="dashSubs">0</b> • Visits: <b id="dashVisits">0</b></p><label>Reminder after <select id="reminder"><option>1 week</option><option selected>2 weeks</option><option>3 weeks</option><option>4 weeks</option></select> - Message: "We miss you!"</label><table><thead><tr><th>Customer</th><th>Phone</th><th>Visits</th><th>Last visit</th></tr></thead><tbody id="dashTable"></tbody></table><p>Database saves automatically. Merchant can change discount & stamp count alone.</p></section>
-<section id="pricing" class="panel"><h2>Pricing - 14 days free trial</h2><div class="prices"><div><h3>Basic 19€/month</h3></div><div><h3>Professional 29€/month</h3></div><div><h3>Chain 49€/month</h3></div></div><p>Annual = 2 months free. Pay by Card Visa/Mastercard, Stripe, Klarna, Swish. Customer pays nothing.</p></section>
-</main><footer>© LOYAL CUSTOMERS - All rights reserved</footer>
+<div class="btn-row"><button class="btn-yellow" id="addStamp">+ Add Stamp / Add Visit</button><button class="btn-ghost" id="reset">Reset</button></div>
+<p class="muted">Merchant controls discount & stamp count alone. Customer pays nothing.</p></div>
+<div class="demo-right"><div class="mini-card"><h3>Your Card Preview</h3><p id="cardCust">Guest Customer</p><p id="cardType">Barber • <span id="cardDiscount">20% OFF</span></p><p id="stampCount">7 / 10 stamps</p></div></div></section>
+
+<section id="calc" class="panel"><h2>Calculator - Räkna hem min affär</h2><div class="calc-grid"><label>Customers / month <input type="number" id="calcCust" value="200"></label><label>Average purchase € <input type="number" id="calcAvg" value="25"></label><label>Extra visits % <input type="number" id="calcExtra" value="30"></label></div><div class="calc-result" id="calcResult">Extra revenue: €1,500 / month</div></section>
+
+<section id="dash" class="panel"><h2>Merchant Dashboard</h2><div class="dash-stats"><div>Subscribers <b id="dashSubs">0</b></div><div>Visits <b id="dashVisits">0</b></div><div>Reward unlocked <b id="dashReward">0</b></div></div><label>Reminder after <select id="reminder"><option>1 week</option><option selected>2 weeks</option><option>3 weeks</option><option>4 weeks</option></select> — Message: "We miss you!"</label><table><thead><tr><th>Customer</th><th>Phone</th><th>Visits</th><th>Last visit</th></tr></thead><tbody id="dashTable"><tr><td colspan="4" class="muted">No visits yet - add a stamp in the demo above.</td></tr></tbody></table><p class="muted">Database saves automatically. Full visit history with dates & times.</p></section>
+
+<section id="pricing" class="panel"><h2>Pricing - 14 days free trial</h2><div class="prices"><div class="price"><h3>Basic</h3><p class="big">19€<span>/month</span></p><p>1 location • Digital card • Stamps</p></div><div class="price feat"><h3>Professional</h3><p class="big">29€<span>/month</span></p><p>Dashboard • SMS reminders • Reports</p></div><div class="price"><h3>Chain</h3><p class="big">49€<span>/month</span></p><p>Multi-location • All features</p></div></div><p class="muted">Annual = 2 months free. Pay by Card Visa / Mastercard, Stripe, Klarna, Swish. Customer pays nothing, merchant pays.</p></section>
+</main><footer>© LOYAL CUSTOMERS — Loyalty Card for Every Business • Barbers • Restaurants • Cafes • Nail Shops • Salons</footer>
 <script src="script.js"></script></body></html>
